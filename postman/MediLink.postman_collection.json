@@ -1,0 +1,177 @@
+{
+	"info": {
+		"_postman_id": "c1f7a08b-4b10-4c3d-9d41-medilink-v100",
+		"name": "MediLink v1.0.0 API Collection",
+		"description": "Complete REST API Postman Collection for MediLink Smart Pharmacy & Digital Healthcare Ecosystem across all 13 modules.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "accessToken",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Authentication & Users",
+			"item": [
+				{
+					"name": "Login User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@medilink.com\",\n  \"password\": \"Password123!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"New User\",\n  \"email\": \"newuser@medilink.com\",\n  \"password\": \"Password123!\",\n  \"phoneNumber\": \"555-999-0001\",\n  \"role\": \"PATIENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Pharmacy Management",
+			"item": [
+				{
+					"name": "Search Nearby Pharmacies (Haversine)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/pharmacies/nearby?lat=40.7128&lng=-74.0060&radiusKm=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["pharmacies", "nearby"],
+							"query": [
+								{ "key": "lat", "value": "40.7128" },
+								{ "key": "lng", "value": "-74.0060" },
+								{ "key": "radiusKm", "value": "10" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Notification Center",
+			"item": [
+				{
+					"name": "Get User Notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/notifications",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "notifications"]
+						}
+					}
+				},
+				{
+					"name": "Get Unread Count Badge",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/notifications/unread-count",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "notifications", "unread-count"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. OpenPDF Reports",
+			"item": [
+				{
+					"name": "Download Invoice PDF",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/reports/invoice/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "reports", "invoice", "1"]
+						}
+					}
+				},
+				{
+					"name": "Download GST Compliance PDF",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/reports/gst",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "reports", "gst"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Super Admin & Telemetry",
+			"item": [
+				{
+					"name": "Get Platform System Health",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/system/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "system", "health"]
+						}
+					}
+				},
+				{
+					"name": "Get Security Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/audit/logs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "audit", "logs"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
